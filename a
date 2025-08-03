@@ -1,0 +1,71 @@
+import React from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ShoppingCart } from "lucide-react";
+
+const products = [
+  { id: 1, name: "Peel-and-Stick Wall Panels", price: 34.99, category: "Home Upgrade", image: "/images/wall-panels.jpg", description: "Modernize your space with no tools or mess. Waterproof and renter-friendly." },
+  { id: 2, name: "Compact Laser Level", price: 24.99, category: "Tools", image: "/images/laser-level.jpg", description: "Perfectly align frames, tiles, and shelves with this pocket-sized precision tool." },
+  { id: 3, name: "Mini Cordless Screwdriver", price: 29.99, category: "Tools", image: "/images/screwdriver.jpg", description: "A powerful USB-charged tool for quick home fixes and builds." },
+  { id: 4, name: "Resin Mold Starter Kit", price: 39.99, category: "Craft", image: "/images/resin-kit.jpg", description: "DIY custom coasters, trays, and art pieces with everything included." },
+  { id: 5, name: "Wall Crack Filler Pen", price: 17.99, category: "Home Repair", image: "/images/crack-pen.jpg", description: "Repair and cover cracks in walls in seconds — mess-free." },
+  { id: 6, name: "Cable Management Kit", price: 19.99, category: "Organization", image: "/images/cable-kit.jpg", description: "Declutter your workspace or TV setup with clips, ties, and sleeves." }
+];
+
+export default function DIYStore() {
+  const categories = ["All", ...new Set(products.map(p => p.category))];
+  const [selected, setSelected] = React.useState("All");
+  const filtered = selected === "All" ? products : products.filter(p => p.category === selected);
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <nav className="bg-white shadow p-4 flex justify-between items-center">
+        <h1 className="text-2xl font-bold text-gray-800">DIY Den</h1>
+        <div className="flex gap-4">
+          <a href="#" className="text-sm font-medium text-gray-600 hover:text-gray-900">Home</a>
+          <a href="#" className="text-sm font-medium text-gray-600 hover:text-gray-900">Shop</a>
+          <a href="#" className="text-sm font-medium text-gray-600 hover:text-gray-900">About</a>
+          <a href="#" className="text-sm font-medium text-gray-600 hover:text-gray-900">Contact</a>
+          <Button variant="outline"><ShoppingCart className="mr-2 h-4 w-4" /> Cart</Button>
+        </div>
+      </nav>
+
+      <header className="bg-gradient-to-br from-orange-100 to-blue-100 p-10 text-center">
+        <h2 className="text-3xl font-bold text-gray-900 mb-2">Smart DIY Kits for Your Home</h2>
+        <p className="text-gray-700 max-w-xl mx-auto">Upgrade your space with renter-friendly tools and kits that make home fixes fast, affordable, and fun.</p>
+        <Button className="mt-4">Shop Now</Button>
+      </header>
+
+      <section className="max-w-7xl mx-auto px-6 py-10">
+        <Tabs value={selected} onValueChange={setSelected}>
+          <TabsList className="flex gap-2 overflow-x-auto">
+            {categories.map(cat => (
+              <TabsTrigger key={cat} value={cat}>{cat}</TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mt-6">
+          {filtered.map(product => (
+            <Card key={product.id} className="hover:shadow-xl transition-shadow">
+              <img src={product.image} alt={product.name} className="rounded-t-2xl h-48 w-full object-cover" />
+              <CardContent className="p-4 space-y-2">
+                <h2 className="text-xl font-semibold">{product.name}</h2>
+                <p className="text-sm text-gray-500">{product.description}</p>
+                <div className="flex justify-between items-center pt-2">
+                  <span className="font-bold text-lg">${product.price.toFixed(2)}</span>
+                  <Button>Add to Cart</Button>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <footer className="bg-white text-center p-6 border-t mt-10 text-sm text-gray-500">
+        &copy; {new Date().getFullYear()} DIY Den. All rights reserved.
+      </footer>
+    </div>
+  );
+}
